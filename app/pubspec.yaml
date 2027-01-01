@@ -1,0 +1,21 @@
+name: gw_ott
+description: GW OTT India - All-Language Kids-Safe Streaming (Ads + Subscription)
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.38.1"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^9.1.0
+  http: ^1.2.2
+  in_app_purchase: ^3.2.0
+  in_app_purchase_android: any
+  shared_preferences: ^2.3.2
+  video_player: ^2.9.2
+
+flutter:
+  uses-material-design: true

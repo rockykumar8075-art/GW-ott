@@ -1,0 +1,26 @@
+name: APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: app
+        run: |
+          flutter create . --project-name gw_ott --org in.gwott --platforms android
+          flutter pub get
+          dart run tool/setup.dart
+          flutter build apk --debug --dart-define=API_BASE=http://127.0.0.1:4000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gw-ott-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
