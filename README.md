@@ -11,7 +11,7 @@ Admin panel: http://localhost:4000
 
 ## 2. App (Flutter 3.38.1+ aur Android Studio)
     cd app
-    flutter create . --project-name gw_ott --org in.gwott --platforms android
+    flutter create . --project-name gw_ott --org com.gwott --platforms android
     flutter pub get
     dart run tool/setup.dart
     flutter run

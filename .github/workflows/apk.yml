@@ -16,7 +16,7 @@ jobs:
           channel: stable
       - working-directory: app
         run: |
-          flutter create . --project-name gw_ott --org in.gwott --platforms android
+          flutter create . --project-name gw_ott --org com.gwott --platforms android
           flutter pub get
           dart run tool/setup.dart
           flutter build apk --debug --dart-define=API_BASE=http://127.0.0.1:4000
