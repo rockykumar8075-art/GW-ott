@@ -19,7 +19,7 @@ jobs:
           flutter create . --project-name gw_ott --org com.gwott --platforms android
           flutter pub get
           dart run tool/setup.dart
-          flutter build apk --debug --dart-define=API_BASE=http://127.0.0.1:4000
+          flutter build apk --debug --dart-define=API_BASE=${{ vars.API_BASE || 'http://127.0.0.1:4000' }}
       - uses: actions/upload-artifact@v4
         with:
           name: gw-ott-apk
