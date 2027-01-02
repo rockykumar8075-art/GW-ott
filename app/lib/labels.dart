@@ -11,6 +11,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'Old Songs',
     'cartoon': 'Cartoons',
     'series': 'Web Series',
+    'anime': 'Anime',
     'yearly': 'Premium — ₹2 / year',
     'plan_desc': 'Ad-free New & Old Movies, New & Old Songs, Series, and Cartoons in all languages.',
   },
@@ -21,6 +22,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'पुराने गाने',
     'cartoon': 'कार्टून',
     'series': 'वेब सीरीज़',
+    'anime': 'एनिमे',
     'yearly': 'प्रीमियम — ₹2 / साल',
     'plan_desc': 'सभी भाषाओं में बिना विज्ञापन नई-पुरानी मूवीज़, नए-पुराने गाने, सीरीज़ और कार्टून।',
   },
@@ -31,6 +33,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'ਪੁਰਾਣੇ ਗਾਣੇ',
     'cartoon': 'ਕਾਰਟੂਨ',
     'series': 'ਵੈੱਬ ਸੀਰੀਜ਼',
+    'anime': 'Anime',
     'yearly': 'ਪ੍ਰੀਮੀਅਮ — ₹2 / ਸਾਲ',
     'plan_desc': 'ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਨਵੀਆਂ-ਪੁਰਾਣੀਆਂ ਮੂਵੀਜ਼, ਗਾਣੇ, ਸੀਰੀਜ਼ ਅਤੇ ਕਾਰਟੂਨ।',
   },
@@ -41,6 +44,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'பழைய பாடல்கள்',
     'cartoon': 'கார்ட்டூன்',
     'series': 'தொடர்கள்',
+    'anime': 'Anime',
     'yearly': 'பிரீமியம் — ₹2 / ஆண்டு',
   },
   'te': {
@@ -50,6 +54,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'పాత పాటలు',
     'cartoon': 'కార్టూన్',
     'series': 'సిరీస్',
+    'anime': 'Anime',
     'yearly': 'ప్రీమియం — ₹2 / సంవత్సరం',
   },
   'bn': {
@@ -59,6 +64,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'পুরানো গান',
     'cartoon': 'কার্টুন',
     'series': 'সিরিজ',
+    'anime': 'Anime',
     'yearly': 'প্রিমিয়াম — ₹2 / বছর',
   },
   'mr': {
@@ -68,6 +74,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'जुनी गाणी',
     'cartoon': 'कार्टून',
     'series': 'सिरीज',
+    'anime': 'Anime',
     'yearly': 'प्रीमियम — ₹2 / वर्ष',
   },
   'ur': {
@@ -77,6 +84,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'old_song': 'پرانے گانے',
     'cartoon': 'کارٹون',
     'series': 'سیریز',
+    'anime': 'Anime',
     'yearly': 'پریمیم — ₹2 / سال',
   },
 };
@@ -88,6 +96,7 @@ const List<String> kAllCategories = [
   'new_song',
   'old_song',
   'series',
+  'anime',
   'cartoon',
 ];
 

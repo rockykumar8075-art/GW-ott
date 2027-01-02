@@ -10,7 +10,7 @@ const DB = process.env.DB_FILE || path.join(__dirname, 'media.json');
 if (!KEY) { console.error('ADMIN_API_KEY set karein'); process.exit(1); }
 
 const RATINGS = ['U', 'U/A 7+', 'U/A 13+', 'U/A 16+'];
-const CATEGORIES = ['new_movie', 'old_movie', 'new_song', 'old_song', 'series', 'cartoon'];
+const CATEGORIES = ['new_movie', 'old_movie', 'new_song', 'old_song', 'series', 'anime', 'cartoon'];
 
 const load = () => (fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB, 'utf8')) : []);
 const save = (items) => {
