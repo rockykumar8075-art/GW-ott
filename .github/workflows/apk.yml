@@ -1,7 +1,7 @@
 name: APK
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,3 +24,12 @@ jobs:
         with:
           name: gw-ott-apk
           path: app/build/app/outputs/flutter-apk/app-debug.apk
+      - name: Publish test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/app/outputs/flutter-apk/app-debug.apk GW-OTT.apk
+          gh release delete test-apk --yes --cleanup-tag || true
+          gh release create test-apk GW-OTT.apk --prerelease --target "$GITHUB_SHA" \
+            --title "GW OTT test build #$GITHUB_RUN_NUMBER" \
+            --notes "Testing only. Needs the server running on the same phone."
