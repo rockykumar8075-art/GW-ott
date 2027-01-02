@@ -32,4 +32,4 @@ Asli phone par (same Wi-Fi), computer ka IP dein:
 - Sirf licensed ya apna original content daalein.
 
 ## Abhi shamil nahi
-Web series ke episodes, thumbnails, search, login, iOS setup.
+Web series ke episodes, thumbnails, login, iOS setup.

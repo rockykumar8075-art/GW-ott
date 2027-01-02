@@ -13,10 +13,19 @@ Future<void> main() async {
   runApp(MaterialApp(
     title: 'GW OTT India',
     debugShowCheckedModeBanner: false,
-    theme: ThemeData.dark(useMaterial3: true),
+    theme: ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(
+          seedColor: kAccent, brightness: Brightness.dark, primary: kAccent),
+      scaffoldBackgroundColor: kBackground,
+      appBarTheme: const AppBarTheme(backgroundColor: kBackground),
+    ),
     home: const HomeScreen(),
   ));
 }
+
+const kAccent = Color(0xFFFF5722);
+const kBackground = Color(0xFF0B0B0F);
 
 const languages = {
   'hi': 'हिन्दी', 'en': 'English', 'as': 'অসমীয়া', 'bn': 'বাংলা',
@@ -37,7 +46,20 @@ class _HomeScreenState extends State<HomeScreen> {
   String _lang = 'hi';
   bool _kids = false;
   String _category = 'all';
+  String _query = '';
+  final _search = TextEditingController();
   late Future<List<Media>> _items = fetchMedia(kids: _kids);
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _clearSearch() {
+    _search.clear();
+    setState(() => _query = '');
+  }
 
   void _reload() => setState(() {
         _items = fetchMedia(kids: _kids);
@@ -48,6 +70,8 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     _kids = !_kids;
     _category = 'all';
+    _search.clear();
+    _query = '';
     _reload();
   }
 
@@ -167,48 +191,33 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           return Column(
             children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  children: [
-                    for (final c in kAllCategories)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(c == 'all'
-                              ? (_lang == 'en' ? 'All' : 'सभी')
-                              : label(_lang, c)),
-                          selected: _category == c,
-                          onSelected: (_) => setState(() => _category = c),
-                        ),
-                      ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+                child: TextField(
+                  controller: _search,
+                  textInputAction: TextInputAction.search,
+                  onChanged: (v) => setState(() => _query = v),
+                  decoration: InputDecoration(
+                    hintText: _lang == 'en'
+                        ? 'Search movies, songs...'
+                        : 'मूवी, गाना खोजें...',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _query.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: _clearSearch),
+                    filled: true,
+                    isDense: true,
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide.none),
+                  ),
                 ),
               ),
+              if (_query.trim().isEmpty) _chips(),
               Expanded(
-                child: ListView(
-                  children: [
-                    for (final c in kAllCategories.skip(1))
-                      if ((_category == 'all' || _category == c) &&
-                          items.any((m) => m.category == c)) ...[
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-                          child: Text(label(_lang, c),
-                              style: Theme.of(context).textTheme.titleLarge),
-                        ),
-                        for (final m in items.where((m) => m.category == c))
-                          ListTile(
-                            leading:
-                                const Icon(Icons.play_circle_fill, size: 40),
-                            title: Text(m.title(_lang)),
-                            subtitle:
-                                Text('${m.ageRating} • ${m.synopsis(_lang)}'),
-                            onTap: () => _open(m),
-                          ),
-                      ],
-                  ],
-                ),
+                child: _query.trim().isEmpty ? _browse(items) : _results(items),
               ),
             ],
           );
@@ -216,4 +225,163 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  Widget _chips() => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.all(8),
+        child: Row(
+          children: [
+            for (final c in kAllCategories)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text(c == 'all'
+                      ? (_lang == 'en' ? 'All' : 'सभी')
+                      : label(_lang, c)),
+                  selected: _category == c,
+                  onSelected: (_) => setState(() => _category = c),
+                ),
+              ),
+          ],
+        ),
+      );
+
+  // Bada banner + category wali rows
+  Widget _browse(List<Media> items) {
+    final shown = _category == 'all'
+        ? items
+        : items.where((m) => m.category == _category).toList();
+    if (shown.isEmpty) {
+      return const Center(child: Text('Abhi koi content nahi hai'));
+    }
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        _banner(shown.last), // sabse naya add kiya hua
+        for (final c in kAllCategories.skip(1))
+          if (shown.any((m) => m.category == c)) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
+              child: Text(label(_lang, c),
+                  style: Theme.of(context).textTheme.titleMedium),
+            ),
+            SizedBox(
+              height: 180,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                children: [
+                  for (final m in shown.where((m) => m.category == c))
+                    SizedBox(
+                      width: 128,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: _poster(m),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+      ],
+    );
+  }
+
+  // Har bhasha ke naam mein dhoondhta hai
+  Widget _results(List<Media> items) {
+    final q = _query.trim().toLowerCase();
+    final found = items
+        .where((m) => m.translations
+            .any((t) => '${t['title']}'.toLowerCase().contains(q)))
+        .toList();
+    if (found.isEmpty) {
+      return Center(
+          child: Text(_lang == 'en' ? 'Nothing found' : 'कुछ नहीं मिला'));
+    }
+    return GridView.builder(
+      padding: const EdgeInsets.all(8),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 140,
+        childAspectRatio: 0.68,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+      ),
+      itemCount: found.length,
+      itemBuilder: (_, i) => _poster(found[i]),
+    );
+  }
+
+  // Thumbnail abhi nahi hain, isliye rang wala poster
+  List<Color> _colors(Media m) {
+    final hue = (m.streamUrl.hashCode % 360).toDouble();
+    return [
+      HSLColor.fromAHSL(1, hue, 0.55, 0.38).toColor(),
+      HSLColor.fromAHSL(1, hue, 0.55, 0.12).toColor(),
+    ];
+  }
+
+  Widget _poster(Media m) => Material(
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(8),
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: _colors(m)),
+          ),
+          child: InkWell(
+            onTap: () => _open(m),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(m.ageRating,
+                      style: Theme.of(context).textTheme.labelSmall),
+                  const Expanded(
+                      child: Center(
+                          child: Icon(Icons.play_circle_fill, size: 40))),
+                  Text(m.title(_lang),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _banner(Media m) => Container(
+        margin: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+        padding: const EdgeInsets.all(16),
+        constraints: const BoxConstraints(minHeight: 200),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: _colors(m)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(m.title(_lang),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 4),
+            Text('${m.ageRating} • ${m.synopsis(_lang)}',
+                maxLines: 2, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () => _open(m),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(_lang == 'en' ? 'Play' : 'चलाएँ'),
+            ),
+          ],
+        ),
+      );
 }
