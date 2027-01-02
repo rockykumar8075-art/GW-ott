@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'ads.dart';
 import 'labels.dart';
 import 'media.dart';
@@ -49,6 +50,42 @@ class _HomeScreenState extends State<HomeScreen> {
   String _query = '';
   final _search = TextEditingController();
   late Future<List<Media>> _items = fetchMedia(kids: _kids);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeOfferPremium());
+  }
+
+  // Pehle 30 din koi offer nahi, uske baad hafte mein ek baar
+  Future<void> _maybeOfferPremium() async {
+    final prefs = await SharedPreferences.getInstance();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    const day = Duration.millisecondsPerDay;
+    final first = prefs.getInt('first_open') ?? now;
+    await prefs.setInt('first_open', first);
+    final last = prefs.getInt('last_offer') ?? 0;
+    if (now - first < 30 * day || now - last < 7 * day) return;
+    if (!mounted || _kids || Premium.active.value) return;
+    await prefs.setInt('last_offer', now);
+    if (!mounted) return;
+    final see = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(label(_lang, 'yearly')),
+        content: Text(label(_lang, 'plan_desc')),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(_lang == 'en' ? 'Not now' : 'अभी नहीं')),
+          FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(_lang == 'en' ? 'View' : 'देखें')),
+        ],
+      ),
+    );
+    if (see == true && mounted) await _buyPremium();
+  }
 
   @override
   void dispose() {
