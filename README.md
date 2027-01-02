@@ -26,7 +26,7 @@ Asli phone par (same Wi-Fi), computer ka IP dein:
   `flutter build appbundle --dart-define=API_BASE=https://api.yourdomain.in`
 - Release signing key banayein.
 - Play Console: Families policy, content rating, privacy policy.
-- Play Console > Subscriptions: ID `gw_ott_premium_2_yearly`, yearly base plan, daam ₹2.
+- Play Console > Subscriptions: ID `gw_ott_premium_5_yearly`, yearly base plan, daam ₹5.
 - Subscription test Play ke internal testing track aur license tester se karein.
 - Abhi purchase server par verify nahi hoti.
 - Sirf licensed ya apna original content daalein.

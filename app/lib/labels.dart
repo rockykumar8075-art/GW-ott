@@ -1,5 +1,5 @@
-/// Google Play Console mein same Subscription ID banayein aur India price ₹2 / year set karein
-const String kYearlyPlanId = 'gw_ott_premium_2_yearly';
+/// Google Play Console mein same Subscription ID banayein aur India price ₹5 / year set karein
+const String kYearlyPlanId = 'gw_ott_premium_5_yearly';
 const Set<String> kPlanIds = {kYearlyPlanId};
 
 /// All-language labels (missing key automatically English par fallback karegi)
@@ -12,7 +12,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'Cartoons',
     'series': 'Web Series',
     'anime': 'Anime',
-    'yearly': 'Premium — ₹2 / year',
+    'yearly': 'Premium — ₹5 / year',
     'plan_desc': 'Ad-free New & Old Movies, New & Old Songs, Series, and Cartoons in all languages.',
   },
   'hi': {
@@ -23,7 +23,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'कार्टून',
     'series': 'वेब सीरीज़',
     'anime': 'एनिमे',
-    'yearly': 'प्रीमियम — ₹2 / साल',
+    'yearly': 'प्रीमियम — ₹5 / साल',
     'plan_desc': 'सभी भाषाओं में बिना विज्ञापन नई-पुरानी मूवीज़, नए-पुराने गाने, सीरीज़ और कार्टून।',
   },
   'pa': {
@@ -34,7 +34,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'ਕਾਰਟੂਨ',
     'series': 'ਵੈੱਬ ਸੀਰੀਜ਼',
     'anime': 'Anime',
-    'yearly': 'ਪ੍ਰੀਮੀਅਮ — ₹2 / ਸਾਲ',
+    'yearly': 'ਪ੍ਰੀਮੀਅਮ — ₹5 / ਸਾਲ',
     'plan_desc': 'ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਨਵੀਆਂ-ਪੁਰਾਣੀਆਂ ਮੂਵੀਜ਼, ਗਾਣੇ, ਸੀਰੀਜ਼ ਅਤੇ ਕਾਰਟੂਨ।',
   },
   'ta': {
@@ -45,7 +45,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'கார்ட்டூன்',
     'series': 'தொடர்கள்',
     'anime': 'Anime',
-    'yearly': 'பிரீமியம் — ₹2 / ஆண்டு',
+    'yearly': 'பிரீமியம் — ₹5 / ஆண்டு',
   },
   'te': {
     'new_movie': 'కొత్త సినిమాలు',
@@ -55,7 +55,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'కార్టూన్',
     'series': 'సిరీస్',
     'anime': 'Anime',
-    'yearly': 'ప్రీమియం — ₹2 / సంవత్సరం',
+    'yearly': 'ప్రీమియం — ₹5 / సంవత్సరం',
   },
   'bn': {
     'new_movie': 'নতুন সিনেমা',
@@ -65,7 +65,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'কার্টুন',
     'series': 'সিরিজ',
     'anime': 'Anime',
-    'yearly': 'প্রিমিয়াম — ₹2 / বছর',
+    'yearly': 'প্রিমিয়াম — ₹5 / বছর',
   },
   'mr': {
     'new_movie': 'नवीन चित्रपट',
@@ -75,7 +75,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'कार्टून',
     'series': 'सिरीज',
     'anime': 'Anime',
-    'yearly': 'प्रीमियम — ₹2 / वर्ष',
+    'yearly': 'प्रीमियम — ₹5 / वर्ष',
   },
   'ur': {
     'new_movie': 'نئی فلمیں',
@@ -85,7 +85,7 @@ const Map<String, Map<String, String>> kUpdatedLabels = {
     'cartoon': 'کارٹون',
     'series': 'سیریز',
     'anime': 'Anime',
-    'yearly': 'پریمیم — ₹2 / سال',
+    'yearly': 'پریمیم — ₹5 / سال',
   },
 };
 
